@@ -1,0 +1,15 @@
+services:
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.builder
+    working_dir: /work
+    volumes:
+      - .:/work
+      - node_modules:/work/node_modules
+    stdin_open: true
+    tty: true
+    command: bash
+
+volumes:
+  node_modules:
