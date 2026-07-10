@@ -465,12 +465,13 @@ class ToastUIEditorCore {
    * Set html value.
    * @param {string} html - html syntax text
    * @param {boolean} [cursorToEnd=true] - move cursor to contents end
+   * @param {boolean} [replaceBR=true] - replace `br` with block separators
    */
-  setHTML(html = '', cursorToEnd = true) {
+  setHTML(html = '', cursorToEnd = true, replaceBR = true) {
     const container = document.createElement('div');
 
     // the `br` tag should be replaced with empty block to separate between blocks
-    container.innerHTML = replaceBRWithEmptyBlock(html);
+    container.innerHTML = replaceBR ? replaceBRWithEmptyBlock(html) : html;
     const wwNode = DOMParser.fromSchema(this.wwEditor.schema).parse(container);
 
     if (this.isMarkdownMode()) {

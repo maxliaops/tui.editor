@@ -209,7 +209,7 @@ export class EditorCore {
 
   setMarkdown(markdown: string, cursorToEnd?: boolean): void;
 
-  setHTML(html: string, cursorToEnd?: boolean): void;
+  setHTML(html: string, cursorToEnd?: boolean, replaceBR?: boolean): void;
 
   getMarkdown(): string;
 
